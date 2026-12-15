@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1724" />
+  <title>Wanderly — Find Your Somewhere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10202b;--muted:#697984;--cream:#f7f6f1;--white:#fff;--teal:#0f766e;--mint:#dff2eb;--line:#e8ece9;--gold:#e9b96b;--shadow:0 18px 55px rgba(15,35,45,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,select{font:inherit}button{cursor:pointer}.container{width:min(1160px,calc(100% - 44px));margin:auto}
+    header{position:absolute;z-index:5;top:0;left:0;width:100%;color:white}.nav{height:86px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:24px;font-weight:700;letter-spacing:-1px}.logo span{color:#8ee0c7}.nav-links{display:flex;gap:32px;align-items:center}.nav-links a{color:#fff;text-decoration:none;font-size:13px;opacity:.88;transition:.2s}.nav-links a:hover{opacity:1;color:#9be3ce}.nav-cta{background:#fff;color:var(--ink);border:0;border-radius:30px;padding:12px 20px;font-weight:700;font-size:13px}.menu-btn{display:none;background:transparent;color:white;border:0;font-size:25px}
+    .hero{min-height:690px;height:92vh;max-height:850px;position:relative;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(4,17,27,.78),rgba(4,17,27,.32) 55%,rgba(4,17,27,.05)),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90') center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--cream));pointer-events:none}.hero-content{position:relative;z-index:1;padding-top:50px;max-width:700px}.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:2.4px;font-size:11px;font-weight:700;color:#a8ead6;margin-bottom:22px}.eyebrow:before{content:"";width:28px;height:1px;background:#a8ead6}.hero h1{font-family:'Playfair Display',serif;font-size:clamp(48px,7vw,82px);line-height:1.04;letter-spacing:-2px;margin:0 0 20px;font-weight:500}.hero h1 em{color:#a7e5d2;font-weight:500}.hero p{font-size:16px;line-height:1.8;color:rgba(255,255,255,.82);max-width:510px;margin:0 0 30px}.hero-actions{display:flex;gap:13px;align-items:center}.primary-btn{border:0;border-radius:30px;background:#a5e4d0;color:#0b2c2b;padding:15px 24px;font-weight:700;box-shadow:0 8px 22px #001b1a33;transition:.25s}.primary-btn:hover{transform:translateY(-3px);background:#c1f2e3}.text-btn{color:white;text-decoration:none;font-size:13px;font-weight:600;padding:12px}.scroll-note{position:absolute;right:5.5%;bottom:105px;z-index:2;writing-mode:vertical-rl;font-size:10px;letter-spacing:2px;color:#fff9}
+    .search-wrap{position:relative;z-index:3;margin-top:-62px}.search-panel{background:white;border-radius:16px;padding:16px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;align-items:center}.field{padding:8px 14px;border-right:1px solid var(--line)}.field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#87939a;font-weight:700;margin-bottom:7px}.field input,.field select{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-weight:600;font-size:14px}.field input::placeholder{color:#a8b1b5;font-weight:400}.search-btn{border:0;border-radius:11px;background:var(--teal);color:white;padding:18px 24px;font-weight:700;white-space:nowrap;transition:.2s}.search-btn:hover{background:#095d57;transform:translateY(-2px)}
+    section{padding:100px 0}.section-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:20px}.kicker{color:var(--teal);text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:700;margin-bottom:12px}.section-title{font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,48px);line-height:1.12;font-weight:500;margin:0;letter-spacing:-.7px}.section-sub{color:var(--muted);font-size:14px;line-height:1.7;max-width:420px;margin:12px 0 0}.view-link{color:var(--teal);font-weight:700;text-decoration:none;font-size:13px;white-space:nowrap}.dest-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.dest-card{position:relative;height:330px;border-radius:15px;overflow:hidden;color:white;cursor:pointer;isolation:isolate}.dest-card:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,18,26,.75),transparent 65%);z-index:1}.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform .65s}.dest-card:hover img{transform:scale(1.08)}.dest-info{position:absolute;z-index:2;bottom:21px;left:20px;right:20px}.dest-info small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#cce9df}.dest-info h3{font-family:'Playfair Display',serif;font-size:26px;font-weight:500;margin:6px 0}.dest-info span{font-size:11px;color:#ffffffc9}.heart{position:absolute;z-index:3;right:14px;top:14px;width:36px;height:36px;border:0;border-radius:50%;background:#ffffffdf;color:#173b3a;font-size:18px;transition:.2s}.heart.saved{background:#e8a4a4;color:#fff}
+    .experience{background:#eaf1ec}.experience-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.experience-photo{position:relative;height:490px}.experience-photo img{width:82%;height:100%;object-fit:cover;border-radius:14px}.photo-note{position:absolute;right:0;bottom:34px;background:white;padding:22px 24px;border-radius:12px;box-shadow:var(--shadow);max-width:205px}.photo-note strong{font-family:'Playfair Display',serif;font-size:28px;color:var(--teal);display:block}.photo-note span{font-size:11px;color:var(--muted);line-height:1.5}.feature-list{display:grid;gap:24px;margin-top:32px}.feature{display:flex;gap:16px}.feature-icon{flex:0 0 44px;height:44px;border-radius:12px;background:#d5e9df;display:grid;place-items:center;font-size:19px}.feature h4{margin:1px 0 6px;font-size:14px}.feature p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}
+    .trip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.trip-card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 8px 30px rgba(20,40,50,.05);transition:.25s}.trip-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}.trip-img{height:205px;position:relative}.trip-img img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;left:15px;top:15px;background:#fff;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:700;color:var(--teal)}.trip-body{padding:20px}.trip-meta{display:flex;justify-content:space-between;color:#849198;font-size:11px;margin-bottom:12px}.trip-body h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;margin:0 0 9px}.trip-body p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 17px}.trip-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:15px}.price{font-size:12px;color:var(--muted)}.price strong{font-size:19px;color:var(--ink)}.details-btn{border:0;background:var(--mint);color:var(--teal);font-weight:700;font-size:11px;padding:10px 14px;border-radius:8px}
+    .quote{padding:76px 0;background:#102b35;color:white;text-align:center}.quote .kicker{color:#9de1cb}.quote blockquote{font-family:'Playfair Display',serif;font-size:clamp(25px,4vw,39px);line-height:1.35;max-width:780px;margin:20px auto}.quote small{color:#a9bdc0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+    .newsletter{background:#f7f6f1;padding:80px 0}.newsletter-inner{background:#dcefe6;border-radius:18px;padding:48px 55px;display:flex;justify-content:space-between;align-items:center;gap:30px}.newsletter h2{font-family:'Playfair Display',serif;font-size:35px;font-weight:500;margin:0 0 8px}.newsletter p{margin:0;color:#5d7774;font-size:13px}.subscribe{display:flex;background:white;border-radius:10px;padding:5px;min-width:360px}.subscribe input{border:0;outline:0;padding:0 13px;min-width:0;flex:1;font-size:12px}.subscribe button{border:0;border-radius:8px;background:var(--teal);color:white;padding:13px 17px;font-size:11px;font-weight:700}
+    footer{background:#0b1d27;color:white;padding:45px 0 25px}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:start;padding-bottom:35px}.footer-brand p{max-width:270px;color:#9eafb4;font-size:12px;line-height:1.7}.footer-links{display:flex;gap:55px}.footer-links div{display:grid;gap:12px}.footer-links strong{font-size:11px;margin-bottom:5px}.footer-links a{color:#9eafb4;text-decoration:none;font-size:11px}.footer-bottom{border-top:1px solid #ffffff1a;padding-top:20px;color:#7e9298;font-size:10px;display:flex;justify-content:space-between}
+    .modal-backdrop{position:fixed;inset:0;background:#071821b8;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{background:white;width:min(470px,100%);border-radius:16px;padding:28px;position:relative;box-shadow:var(--shadow);animation:pop .25s ease}.modal h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;margin:0 0 10px}.modal p{color:var(--muted);font-size:13px;line-height:1.7}.modal-close{position:absolute;right:16px;top:14px;border:0;background:#f0f4f1;width:32px;height:32px;border-radius:50%;font-size:18px}.modal-action{margin-top:12px;width:100%}@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);opacity:0;background:#102b35;color:white;padding:13px 20px;border-radius:30px;font-size:12px;z-index:30;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .dest-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .dest-card.filtered-out{display:none}
+    .search-feedback{margin:14px 4px 0;color:var(--teal);font-size:12px;font-weight:700;min-height:18px}
+    .planning{background:#f0f3ee}
+    .planning-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .planning-card{position:relative;background:#fff;border:1px solid #e8ece9;border-radius:14px;padding:25px 22px;min-height:220px;overflow:hidden}
+    .planning-number{position:absolute;right:18px;top:16px;color:#d6e2dc;font-family:'Playfair Display',serif;font-size:25px}
+    .planning-icon{width:43px;height:43px;border-radius:12px;background:#e4f1eb;color:var(--teal);display:grid;place-items:center;font-size:21px;margin-bottom:22px}
+    .planning-card h3{font-family:'Playfair Display',serif;font-size:21px;font-weight:500;margin:0 0 9px}
+    .planning-card p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .modal{max-height:85vh;overflow:auto}
+    @media(max-width:900px){.planning-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:620px){.dest-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.planning-grid{grid-template-columns:1fr 1fr}.planning-card{padding:19px 16px;min-height:205px}}
+    @media(max-width:390px){.dest-grid{grid-template-columns:1fr}.dest-card{height:285px}.planning-grid{grid-template-columns:1fr}}
+    @media(max-width:900px){.dest-grid{grid-template-columns:repeat(2,1fr)}.search-panel{grid-template-columns:1fr 1fr}.field:nth-child(2){border:0}.search-btn{grid-column:span 2}.experience-grid{gap:35px}.trip-grid{grid-template-columns:repeat(2,1fr)}.newsletter-inner{align-items:flex-start;flex-direction:column}.subscribe{width:100%}}
+    @media(max-width:620px){.container{width:min(100% - 32px,1160px)}.nav{height:72px}.nav-links{display:none;position:absolute;top:65px;left:16px;right:16px;background:#102b35;padding:20px;border-radius:12px;flex-direction:column;align-items:flex-start;gap:18px}.nav-links.open{display:flex}.nav-cta{display:none}.menu-btn{display:block}.hero{height:760px;min-height:650px;background-position:58% center}.hero h1{font-size:52px}.hero p{font-size:14px}.scroll-note{display:none}.search-wrap{margin-top:-45px}.search-panel{grid-template-columns:1fr;padding:13px}.field{border-right:0;border-bottom:1px solid var(--line);padding:9px 10px}.search-btn{grid-column:auto;padding:15px}.section-top{display:block}.view-link{display:inline-block;margin-top:18px}section{padding:72px 0}.dest-grid{gap:12px}.dest-card{height:250px}.dest-info{left:14px;bottom:15px}.dest-info h3{font-size:22px}.heart{right:10px;top:10px}.experience-grid{grid-template-columns:1fr}.experience-photo{height:370px}.experience-photo img{width:88%}.photo-note{right:0;bottom:20px;padding:15px;max-width:170px}.trip-grid{grid-template-columns:1fr}.trip-img{height:220px}.newsletter-inner{padding:30px 22px}.newsletter h2{font-size:29px}.subscribe{min-width:0}.footer-top{display:block}.footer-links{margin-top:28px;gap:35px}.footer-bottom{gap:12px;flex-direction:column}.quote{padding:65px 18px}}
+
+    @media print{header,.hero,.search-wrap,footer,.newsletter,.quote,.budget-actions,.destinations,.experience,.trip-grid,.planning{display:none!important}.budget-section{padding:10px 0}.budget-layout{grid-template-columns:1fr 1fr}.budget-panel,.budget-summary{break-inside:avoid}}
+    /* Trip budget planner */
+    .budget-section{background:#fff}
+    .budget-intro{max-width:620px}
+    .budget-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+    .budget-panel,.budget-summary{background:#f8faf8;border:1px solid var(--line);border-radius:16px;padding:25px}
+    .budget-panel h3,.budget-summary h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:500;margin:0 0 8px}
+    .budget-help{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 22px}
+    .budget-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+    .budget-field label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:700;color:#7b898d;margin-bottom:7px}
+    .budget-field input,.budget-field select{width:100%;border:1px solid #dfe7e1;border-radius:9px;padding:12px;background:#fff;color:var(--ink);outline:none}
+    .budget-field input:focus,.budget-field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e15}
+    .expense-list{display:grid;gap:11px}
+    .expense-row{display:grid;grid-template-columns:1fr 145px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e8ece9}
+    .expense-row:last-child{border-bottom:0}
+    .expense-name{font-size:13px;font-weight:700}
+    .expense-desc{font-size:10px;color:var(--muted);margin-top:3px}
+    .expense-row input{width:100%;border:1px solid #dfe7e1;border-radius:8px;padding:10px;background:white;text-align:right}
+    .budget-total{background:#102b35;color:#fff;border-radius:14px;padding:22px;margin-bottom:15px}
+    .budget-total small{display:block;color:#b8cbc9;font-size:10px;text-transform:uppercase;letter-spacing:1.3px;margin-bottom:7px}
+    .budget-total strong{font-family:'Playfair Display',serif;font-size:34px;font-weight:500}
+    .budget-total span{display:block;color:#c3d2d0;font-size:11px;margin-top:5px}
+    .summary-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e5ebe6;font-size:12px}
+    .summary-line:last-of-type{border-bottom:0}
+    .summary-line span{color:var(--muted)}
+    .summary-line strong{font-variant-numeric:tabular-nums}
+    .budget-per-person{display:flex;justify-content:space-between;align-items:center;background:#e4f1eb;border-radius:10px;padding:15px;margin-top:16px}
+    .budget-per-person span{font-size:11px;color:#55716a}
+    .budget-per-person strong{font-size:20px;color:var(--teal)}
+    .budget-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .budget-actions button{border:0;border-radius:9px;padding:12px 15px;font-size:11px;font-weight:700}
+    .budget-primary{background:var(--teal);color:white}
+    .budget-secondary{background:#e4f1eb;color:var(--teal)}
+    .budget-note{font-size:10px;color:#87939a;line-height:1.6;margin:15px 0 0}
+    .budget-breakdown{margin-top:20px}
+    .budget-breakdown h4{font-size:12px;margin:0 0 12px}
+    .bar-row{display:grid;grid-template-columns:105px 1fr 80px;gap:8px;align-items:center;margin:10px 0;font-size:10px}
+    .bar-track{height:8px;background:#e6ece8;border-radius:20px;overflow:hidden}
+    .bar-fill{height:100%;background:#0f766e;border-radius:20px;width:0;transition:width .25s}
+    .bar-value{text-align:right;color:#607078;font-variant-numeric:tabular-nums}
+    @media(max-width:800px){.budget-layout{grid-template-columns:1fr}}
+    @media(max-width:480px){.budget-panel,.budget-summary{padding:18px}.budget-fields{grid-template-columns:1fr 1fr}.expense-row{grid-template-columns:1fr 120px}.bar-row{grid-template-columns:85px 1fr 70px}}
+
+
+    .booking-modal{width:min(620px,100%);max-height:90vh;overflow:auto}
+    .booking-intro{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.6}
+    .booking-package{display:flex;justify-content:space-between;gap:14px;align-items:center;background:#edf6f1;border:1px solid #dcebe3;border-radius:12px;padding:13px 15px;margin:14px 0 18px}
+    .booking-package strong{display:block;font-size:14px;color:var(--ink)}
+    .booking-package span{font-size:11px;color:var(--muted)}
+    .booking-price{font-weight:700;color:var(--teal);white-space:nowrap}
+    .booking-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .booking-field{display:flex;flex-direction:column;gap:6px}
+    .booking-field.full{grid-column:1/-1}
+    .booking-field label{font-size:11px;font-weight:700;color:#52646b}
+    .booking-field input,.booking-field select,.booking-field textarea{width:100%;border:1px solid #dfe7e2;border-radius:9px;padding:12px;background:#fff;color:var(--ink);outline:none;font-size:13px}
+    .booking-field input:focus,.booking-field select:focus,.booking-field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #0f766e18}
+    .booking-field textarea{min-height:78px;resize:vertical}
+    .booking-submit{width:100%;margin-top:18px}
+    .booking-success{text-align:center;padding:20px 8px 8px}
+    .success-mark{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto 16px;background:#dff2e8;color:#0f766e;font-size:30px;font-weight:700}
+    .booking-success h3{margin-bottom:8px}
+    .booking-success p{margin:0 auto 14px;max-width:440px}
+    .booking-summary{background:#f3f7f4;border-radius:12px;padding:14px;text-align:left;font-size:12px;line-height:1.8;color:#52646b;margin:18px 0}
+    .booking-summary strong{color:var(--ink)}
+    @media(max-width:560px){.booking-form-grid{grid-template-columns:1fr}.booking-field.full{grid-column:auto}.booking-modal{padding:22px}}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="logo" href="#" style="color:white;text-decoration:none">wander<span>ly.</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#destinations">Destinations</a><a href="#experiences">Why Wanderly</a><a href="#trips">Trips</a><a href="#budget">Trip budget</a><a href="#planning">Travel tips</a><a href="#journal">Travel journal</a>
+      </nav>
+      <button class="nav-cta" onclick="document.querySelector('#destinations').scrollIntoView({behavior:'smooth'})">Plan your escape ↗</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">Make room for wonder</div>
+        <h1>Find your<br><em>somewhere.</em></h1>
+        <p>Extraordinary places. Thoughtful journeys. The kind of travel that stays with you long after you return home.</p>
+        <div class="hero-actions"><button class="primary-btn" onclick="document.querySelector('#destinations').scrollIntoView({behavior:'smooth'})">Explore destinations <span>↗</span></button><a class="text-btn" href="#trips">Discover our trips →</a></div>
+      </div>
+      <div class="scroll-note">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <div class="container search-wrap">
+      <form class="search-panel" id="searchForm">
+        <div class="field"><label for="destination">Where to?</label><input id="destination" placeholder="Search a destination..." autocomplete="off"></div>
+        <div class="field"><label for="travelStyle">Travel style</label><select id="travelStyle"><option value="">Any experience</option><option>Adventure</option><option>Relaxation</option><option>Culture</option><option>Nature</option></select></div>
+        <div class="field"><label for="travelMonth">When?</label><select id="travelMonth"><option value="">Any time</option><option>January – March</option><option>April – June</option><option>July – September</option><option>October – December</option></select></div>
+        <button class="search-btn" type="submit">Find my trip&nbsp; →</button>
+      </form>
+      <div class="search-feedback" id="searchFeedback" aria-live="polite"></div>
+    </div>
+
+    <section id="destinations">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">A world of possibility</div><h2 class="section-title">Places that call<br>your name.</h2><p class="section-sub">From slow mornings by the sea to once-in-a-lifetime mountain views, your next story starts here.</p></div><a class="view-link" href="#trips">Browse all destinations ↗</a></div>
+        <div class="dest-grid">
+          <article class="dest-card" data-place="Bali" data-style="Relaxation Nature Culture" data-season="January – March April – June July – September October – December"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=85" alt="Bali tropical temple"><button class="heart" aria-label="Save Bali">♡</button><div class="dest-info"><small>Indonesia · Island life</small><h3>Bali</h3><span>Temples, tides & tranquility</span></div></article>
+          <article class="dest-card" data-place="Swiss Alps" data-style="Adventure Nature" data-season="January – March July – September October – December"><img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=800&q=85" alt="Swiss mountain landscape"><button class="heart" aria-label="Save Swiss Alps">♡</button><div class="dest-info"><small>Switzerland · Mountain escape</small><h3>Swiss Alps</h3><span>Find your higher ground</span></div></article>
+          <article class="dest-card" data-place="Amalfi Coast" data-style="Relaxation Culture" data-season="April – June July – September October – December"><img src="https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?auto=format&fit=crop&w=800&q=85" alt="Amalfi coast village"><button class="heart" aria-label="Save Amalfi Coast">♡</button><div class="dest-info"><small>Italy · Coastal charm</small><h3>Amalfi Coast</h3><span>La dolce vita, by the sea</span></div></article>
+          <article class="dest-card" data-place="Kyoto" data-style="Culture Relaxation" data-season="January – March April – June October – December"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=85" alt="Kyoto traditional street"><button class="heart" aria-label="Save Kyoto">♡</button><div class="dest-info"><small>Japan · Culture & calm</small><h3>Kyoto</h3><span>Tradition in every detail</span></div></article>
+
+          <article class="dest-card" data-place="Cappadocia" data-style="Adventure Nature Culture" data-season="April – June October – December"><img src="https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=800&q=85" alt="Hot air balloons over Cappadocia"><button class="heart" aria-label="Save Cappadocia">♡</button><div class="dest-info"><small>Türkiye · Otherworldly landscapes</small><h3>Cappadocia</h3><span>Sunrise balloons & cave stays</span></div></article>
+          <article class="dest-card" data-place="Santorini" data-style="Relaxation Culture" data-season="April – June July – September"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=85" alt="Whitewashed buildings in Santorini"><button class="heart" aria-label="Save Santorini">♡</button><div class="dest-info"><small>Greece · Aegean escape</small><h3>Santorini</h3><span>Blue domes & sunset views</span></div></article>
+          <article class="dest-card" data-place="Paris" data-style="Culture Relaxation" data-season="April – June July – September"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=85" alt="Eiffel Tower in Paris"><button class="heart" aria-label="Save Paris">♡</button><div class="dest-info"><small>France · City of romance</small><h3>Paris</h3><span>Art, cafés & timeless streets</span></div></article>
+          <article class="dest-card" data-place="Kashmir" data-style="Nature Relaxation Adventure" data-season="April – June July – September"><img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=85" alt="Kashmir mountain lake"><button class="heart" aria-label="Save Kashmir">♡</button><div class="dest-info"><small>India · Himalayan retreat</small><h3>Kashmir</h3><span>Alpine lakes & houseboats</span></div></article>
+          <article class="dest-card" data-place="Maldives" data-style="Relaxation Nature" data-season="January – March October – December"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=800&q=85" alt="Overwater villas in the Maldives"><button class="heart" aria-label="Save Maldives">♡</button><div class="dest-info"><small>Maldives · Island hideaway</small><h3>Maldives</h3><span>Turquoise water & barefoot luxury</span></div></article>
+          <article class="dest-card" data-place="Iceland" data-style="Adventure Nature" data-season="January – March October – December"><img src="https://images.unsplash.com/photo-1476610182048-b716b8518aae?auto=format&fit=crop&w=800&q=85" alt="Iceland waterfall and dramatic landscape"><button class="heart" aria-label="Save Iceland">♡</button><div class="dest-info"><small>Iceland · Wild north</small><h3>Iceland</h3><span>Waterfalls, glaciers & northern skies</span></div></article>
+          <article class="dest-card" data-place="Dubai" data-style="Adventure Relaxation Culture" data-season="January – March October – December"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85" alt="Dubai skyline at dusk"><button class="heart" aria-label="Save Dubai">♡</button><div class="dest-info"><small>UAE · Modern desert escape</small><h3>Dubai</h3><span>Skyline glamour & desert nights</span></div></article>
+          <article class="dest-card" data-place="Petra" data-style="Adventure Culture Nature" data-season="October – December January – March"><img src="https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?auto=format&fit=crop&w=800&q=85" alt="Ancient rock-carved city of Petra"><button class="heart" aria-label="Save Petra">♡</button><div class="dest-info"><small>Jordan · Ancient wonder</small><h3>Petra</h3><span>Rose-red history & desert trails</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experiences">
+      <div class="container experience-grid">
+        <div class="experience-photo"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Traveler enjoying a scenic mountain view"><div class="photo-note"><strong>01 / 01</strong><span>One world. A million ways to experience it.</span></div></div>
+        <div><div class="kicker">The Wanderly difference</div><h2 class="section-title">Travel deeper.<br>Feel more.</h2><p class="section-sub">We believe the best journeys aren't just about the places you see. They're about the moments you collect and the people you meet along the way.</p>
+          <div class="feature-list">
+            <div class="feature"><div class="feature-icon">✦</div><div><h4>Thoughtfully curated</h4><p>Handpicked stays and experiences that make every moment feel considered.</p></div></div>
+            <div class="feature"><div class="feature-icon">⌁</div><div><h4>Made for your kind of travel</h4><p>Flexible inspiration for the curious, the adventurous and the slow explorers.</p></div></div>
+            <div class="feature"><div class="feature-icon">♡</div><div><h4>Travel with a lighter footprint</h4><p>Discover local culture and support the communities that make places special.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="trips">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">Made for the moment</div><h2 class="section-title">A little inspiration<br>for your next big trip.</h2></div><a class="view-link" href="#destinations">See all journeys ↗</a></div>
+        <div class="trip-grid">
+          <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=85" alt="Bali rice terraces"><span class="tag">MOST LOVED</span></div><div class="trip-body"><div class="trip-meta"><span>☼ 7 DAYS</span><span>★ 4.9 (128)</span></div><h3>Bali, beyond the beach</h3><p>Chase waterfalls, wander emerald rice terraces and slow down with island life.</p><div class="trip-bottom"><div class="price">From <strong>₹48,900</strong></div><button class="details-btn" data-trip="Bali, beyond the beach">View details ↗</button></div></div></article>
+          <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Snowy mountain under stars"><span class="tag">ADVENTURE</span></div><div class="trip-body"><div class="trip-meta"><span>☼ 6 DAYS</span><span>★ 4.8 (96)</span></div><h3>Alpine quietude</h3><p>Mountain villages, panoramic trails and crisp mornings in the Swiss Alps.</p><div class="trip-bottom"><div class="price">From <strong>₹72,500</strong></div><button class="details-btn" data-trip="Alpine quietude">View details ↗</button></div></div></article>
+          <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85" alt="Kyoto street in Japan"><span class="tag">CULTURE</span></div><div class="trip-body"><div class="trip-meta"><span>☼ 8 DAYS</span><span>★ 5.0 (74)</span></div><h3>Whispers of Japan</h3><p>Ancient lanes, peaceful gardens, beautiful food and the art of slowing down.</p><div class="trip-bottom"><div class="price">From <strong>₹89,000</strong></div><button class="details-btn" data-trip="Whispers of Japan">View details ↗</button></div></div></article>
+          <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=900&q=85" alt="Cappadocia hot air balloons"><span class="tag">ONCE IN A LIFETIME</span></div><div class="trip-body"><div class="trip-meta"><span>☼ 5 DAYS</span><span>✦ CULTURE</span></div><h3>Cappadocia at sunrise</h3><p>Explore cave towns, valleys and magical dawn views across central Türkiye.</p><div class="trip-bottom"><div class="price">From <strong>₹64,900</strong></div><button class="details-btn" data-trip="Cappadocia at sunrise">View details ↗</button></div></div></article>
+          <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85" alt="Santorini coast"><span class="tag">SLOW ESCAPE</span></div><div class="trip-body"><div class="trip-meta"><span>☼ 6 DAYS</span><span>✦ RELAXATION</span></div><h3>Blue days in Greece</h3><p>Island villages, caldera walks and long evenings beside the Aegean Sea.</p><div class="trip-bottom"><div class="price">From <strong>₹79,500</strong></div><button class="details-btn" data-trip="Blue days in Greece">View details ↗</button></div></div></article>
+          <article class="trip-card"><div class="trip-img"><img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=900&q=85" alt="Kashmir valley"><span class="tag">INDIA FAVOURITE</span></div><div class="trip-body"><div class="trip-meta"><span>☼ 7 DAYS</span><span>✦ NATURE</span></div><h3>Kashmir, slowly</h3><p>Stay by the lake, wander mountain valleys and discover warm local hospitality.</p><div class="trip-bottom"><div class="price">From <strong>₹32,900</strong></div><button class="details-btn" data-trip="Kashmir, slowly">View details ↗</button></div></div></article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="budget-section" id="budget">
+      <div class="container">
+        <div class="section-top">
+          <div class="budget-intro">
+            <div class="kicker">Know before you go</div>
+            <h2 class="section-title">Your trip, fully<br>budgeted.</h2>
+            <p class="section-sub">Estimate the complete cost of your holiday. Add flights, hotel, meals, sightseeing and those little extras to see the total and per-person split instantly.</p>
+          </div>
+        </div>
+        <div class="budget-layout">
+          <div class="budget-panel">
+            <h3>Build your trip budget</h3>
+            <p class="budget-help">Enter estimated amounts in Indian Rupees (₹). Change the sample values to match your actual plans.</p>
+            <div class="budget-fields">
+              <div class="budget-field"><label for="budgetDestination">Destination</label><input id="budgetDestination" type="text" placeholder="e.g. Bali"></div>
+              <div class="budget-field"><label for="budgetPeople">Number of travellers</label><input id="budgetPeople" type="number" min="1" max="50" value="2"></div>
+              <div class="budget-field"><label for="budgetDays">Trip duration (days)</label><input id="budgetDays" type="number" min="1" max="365" value="5"></div>
+              <div class="budget-field"><label for="budgetCurrency">Currency</label><select id="budgetCurrency"><option value="INR">Indian Rupee (₹)</option></select></div>
+            </div>
+            <div class="expense-list" id="expenseList">
+              <div class="expense-row"><div><div class="expense-name">✈️ Flights / train / bus</div><div class="expense-desc">Return travel for everyone</div></div><input class="expense-input" data-expense="Transport to destination" type="number" min="0" value="18000" aria-label="Flights train or bus cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🏨 Hotel / accommodation</div><div class="expense-desc">Total stay cost for the group</div></div><input class="expense-input" data-expense="Accommodation" type="number" min="0" value="15000" aria-label="Accommodation cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🍽️ Food & drinks</div><div class="expense-desc">Meals, snacks, cafés and water</div></div><input class="expense-input" data-expense="Food and drinks" type="number" min="0" value="8000" aria-label="Food and drinks cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🚕 Local transport</div><div class="expense-desc">Taxi, metro, cab, fuel and parking</div></div><input class="expense-input" data-expense="Local transport" type="number" min="0" value="4000" aria-label="Local transport cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🎟️ Activities & sightseeing</div><div class="expense-desc">Entry tickets, tours and experiences</div></div><input class="expense-input" data-expense="Activities and sightseeing" type="number" min="0" value="5000" aria-label="Activities and sightseeing cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🛍️ Shopping & souvenirs</div><div class="expense-desc">Gifts and personal shopping</div></div><input class="expense-input" data-expense="Shopping and souvenirs" type="number" min="0" value="3000" aria-label="Shopping and souvenirs cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🛂 Visa, insurance & documents</div><div class="expense-desc">Visa fees, travel insurance and paperwork</div></div><input class="expense-input" data-expense="Visa and insurance" type="number" min="0" value="2500" aria-label="Visa and insurance cost"></div>
+              <div class="expense-row"><div><div class="expense-name">🧳 Other / emergency fund</div><div class="expense-desc">Tips, baggage, roaming and unexpected costs</div></div><input class="expense-input" data-expense="Other and emergency" type="number" min="0" value="3000" aria-label="Other and emergency cost"></div>
+            </div>
+            <div class="budget-actions">
+              <button class="budget-primary" type="button" id="calculateBudget">Update total ↗</button>
+              <button class="budget-secondary" type="button" id="resetBudget">Reset sample budget</button>
+            </div>
+          </div>
+          <aside class="budget-summary">
+            <h3>Expense summary</h3>
+            <p class="budget-help">Your estimated trip cost, calculated from the amounts on the left.</p>
+            <div class="budget-total"><small>Estimated total trip cost</small><strong id="budgetTotal">₹58,500</strong><span id="budgetTripLabel">For 2 travellers · 5 days</span></div>
+            <div class="summary-line"><span>All travel expenses</span><strong id="budgetExpenseTotal">₹58,500</strong></div>
+            <div class="summary-line"><span>Suggested 10% buffer</span><strong id="budgetBuffer">₹5,850</strong></div>
+            <div class="summary-line"><span>Total with emergency buffer</span><strong id="budgetWithBuffer">₹64,350</strong></div>
+            <div class="budget-per-person"><span>Estimated cost per person<br><small>Including 10% buffer</small></span><strong id="budgetPerPerson">₹32,175</strong></div>
+            <div class="budget-breakdown">
+              <h4>Where your money goes</h4>
+              <div id="budgetBars"></div>
+            </div>
+            <div class="budget-actions">
+              <button class="budget-primary" type="button" id="printBudget">Print / Save PDF</button>
+            </div>
+            <p class="budget-note">These are editable estimates, not live quotes. Actual prices depend on destination, dates, season, exchange rates and availability. The 10% buffer is a planning suggestion.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="planning" id="planning">
+      <div class="container">
+        <div class="section-top"><div><div class="kicker">A smoother way to go</div><h2 class="section-title">The details make<br>the difference.</h2><p class="section-sub">A little preparation leaves more room for the moments you travel for.</p></div></div>
+        <div class="planning-grid">
+          <article class="planning-card"><span class="planning-number">01</span><div class="planning-icon">⌖</div><h3>Choose your place</h3><p>Start with the landscapes, culture and pace that make you feel most alive.</p></article>
+          <article class="planning-card"><span class="planning-number">02</span><div class="planning-icon">◷</div><h3>Find your season</h3><p>Check local weather, festivals and seasonal highlights before choosing dates.</p></article>
+          <article class="planning-card"><span class="planning-number">03</span><div class="planning-icon">✧</div><h3>Shape the journey</h3><p>Balance must-see moments with unhurried time to wander and discover.</p></article>
+          <article class="planning-card"><span class="planning-number">04</span><div class="planning-icon">♡</div><h3>Travel thoughtfully</h3><p>Respect local customs, support local businesses and leave places better.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote" id="journal"><div class="container"><div class="kicker">A note for the road</div><blockquote>“We travel not to escape life, but for life not to escape us.”</blockquote><small>Take the scenic route · Wanderly journal</small></div></section>
+
+    <section class="newsletter"><div class="container newsletter-inner"><div><div class="kicker">The occasional getaway</div><h2>A little wonder in your inbox.</h2><p>Fresh places, thoughtful travel tips and stories worth saving.</p></div><form class="subscribe" id="subscribeForm"><input type="email" id="email" placeholder="Your email address" required aria-label="Your email address"><button type="submit">Count me in ↗</button></form></div></section>
+  </main>
+
+  <footer><div class="container"><div class="footer-top"><div class="footer-brand"><a class="logo" href="#" style="color:white;text-decoration:none">wander<span>ly.</span></a><p>For the curious souls, the open roads and all the beautiful in-betweens.</p></div><div class="footer-links"><div><strong>EXPLORE</strong><a href="#destinations">Destinations</a><a href="#trips">Our trips</a><a href="#experiences">Our story</a></div><div><strong>SAY HELLO</strong><a href="mailto:hello@wanderly.example">Contact us</a><a href="#journal">Travel journal</a><a href="#top">Back to top ↑</a></div></div></div><div class="footer-bottom"><span>© 2026 Wanderly Travel. Made for wonder.</span><span>Travel beautifully. Leave gently.</span></div></div></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal booking-modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <div id="bookingFormView">
+        <div class="kicker">Your next chapter</div>
+        <h3 id="bookingTitle">Plan your journey</h3>
+        <p class="booking-intro">Share your details and travel preferences. We’ll prepare your package enquiry.</p>
+        <div class="booking-package"><div><strong id="bookingPackageName">Your selected trip</strong><span>Indicative package price · per person</span></div><div class="booking-price" id="bookingPackagePrice">—</div></div>
+        <form id="packageBookingForm">
+          <div class="booking-form-grid">
+            <div class="booking-field"><label for="bookingName">Full name *</label><input id="bookingName" name="name" autocomplete="name" placeholder="Enter your full name" required></div>
+            <div class="booking-field"><label for="bookingEmail">Email address *</label><input id="bookingEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            <div class="booking-field"><label for="bookingPhone">Phone number *</label><input id="bookingPhone" name="phone" type="tel" autocomplete="tel" placeholder="Your contact number" pattern="[0-9+() -]{7,20}" required></div>
+            <div class="booking-field"><label for="bookingPeople">Travellers *</label><select id="bookingPeople" name="travellers" required><option value="1">1 traveller</option><option value="2" selected>2 travellers</option><option value="3">3 travellers</option><option value="4">4 travellers</option><option value="5">5 travellers</option><option value="6">6 travellers</option><option value="7">7 travellers</option><option value="8">8 travellers</option><option value="9">9 travellers</option><option value="10">10 travellers</option></select></div>
+            <div class="booking-field"><label for="bookingDate">Preferred start date *</label><input id="bookingDate" name="date" type="date" required></div>
+            <div class="booking-field"><label for="bookingRoom">Room preference</label><select id="bookingRoom" name="room"><option>Standard</option><option>Deluxe</option><option>Luxury</option><option>Family room</option></select></div>
+            <div class="booking-field full"><label for="bookingNotes">Additional requirements</label><textarea id="bookingNotes" name="notes" placeholder="Any special requests, pickup needs, or questions?"></textarea></div>
+          </div>
+          <button class="primary-btn booking-submit" type="submit">Submit package details ↗</button>
+        </form>
+      </div>
+      <div id="bookingSuccessView" class="booking-success" hidden>
+        <div class="success-mark">✓</div>
+        <div class="kicker">Enquiry completed</div>
+        <h3>Thank you for your interest!</h3>
+        <p>Your package details have been submitted successfully in this website demo.</p>
+        <div class="booking-summary" id="bookingSummary"></div>
+        <p style="font-size:11px">This is a demo confirmation. To send enquiries to a real travel team, connect the form to a backend or form service.</p>
+        <button class="primary-btn modal-action" id="bookingDone">Done ✓</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+    const toast = (message) => { const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>el.classList.remove('show'),2600); };
+    const modal = (title, text) => { $('#modalTitle').textContent=title; $('#modalText').textContent=text; $('#modalBackdrop').classList.add('show'); };
+    const closeModal = () => $('#modalBackdrop').classList.remove('show');
+
+    $('#destination').addEventListener('input',()=>{if(!$('#destination').value.trim()&&!$('#travelStyle').value&&!$('#travelMonth').value){$$('.dest-card').forEach(card=>card.classList.remove('filtered-out'));$('#searchFeedback').textContent='';}});
+    $('#travelStyle').addEventListener('change',()=>{if(!$('#travelStyle').value&&!$('#destination').value.trim()&&!$('#travelMonth').value){$$('.dest-card').forEach(card=>card.classList.remove('filtered-out'));$('#searchFeedback').textContent='';}});
+    $('#travelMonth').addEventListener('change',()=>{if(!$('#travelMonth').value&&!$('#destination').value.trim()&&!$('#travelStyle').value){$$('.dest-card').forEach(card=>card.classList.remove('filtered-out'));$('#searchFeedback').textContent='';}});
+    $('#menuBtn').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));
+    $$('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
+    $$('.heart').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();btn.classList.toggle('saved');btn.textContent=btn.classList.contains('saved')?'♥':'♡';toast(btn.classList.contains('saved')?'Added to your saved places':'Removed from saved places');}));
+    $$('.dest-card').forEach(card=>card.addEventListener('click',()=>modal(`Dreaming of ${card.dataset.place}?`,`Imagine your next chapter in ${card.dataset.place}. Explore local highlights, choose a season that suits you, and save the places you would love to experience. This is a travel inspiration demo; prices and availability are not live.`)));
+
+    // Each trip card opens an enquiry form with its own package name and price.
+    let activePackage = '';
+    $$('.details-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      const card = btn.closest('.trip-card');
+      activePackage = btn.dataset.trip || card.querySelector('h3').textContent.trim();
+      const price = card.querySelector('.price strong').textContent.trim();
+      $('#bookingPackageName').textContent = activePackage;
+      $('#bookingPackagePrice').textContent = price;
+      $('#bookingFormView').hidden = false;
+      $('#bookingSuccessView').hidden = true;
+      $('#packageBookingForm').reset();
+      $('#bookingPeople').value = '2';
+      $('#bookingDate').min = new Date().toISOString().split('T')[0];
+      $('#modalBackdrop').classList.add('show');
+      window.setTimeout(()=>$('#bookingName').focus(),100);
+    }));
+
+    $('#searchForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const place=$('#destination').value.trim().toLowerCase();
+      const style=$('#travelStyle').value.toLowerCase();
+      const month=$('#travelMonth').value.toLowerCase();
+      const cards=$$('.dest-card');
+      let count=0;
+      cards.forEach(card=>{
+        const name=(card.dataset.place||'').toLowerCase();
+        const text=card.textContent.toLowerCase();
+        const styles=(card.dataset.style||'').toLowerCase();
+        const seasons=(card.dataset.season||'').toLowerCase();
+        const matchesPlace=!place||name.includes(place)||text.includes(place);
+        const matchesStyle=!style||styles.includes(style);
+        const matchesMonth=!month||seasons.includes(month);
+        const show=matchesPlace&&matchesStyle&&matchesMonth;
+        card.classList.toggle('filtered-out',!show);
+        if(show) count++;
+      });
+      $('#destinations').scrollIntoView({behavior:'smooth'});
+      const feedback=$('#searchFeedback');
+      feedback.textContent=count?`${count} destination${count===1?'':'s'} found — explore the collection below.`:'No exact match. Try another place, travel style or season.';
+      if(!count) toast('No matches yet — try a broader search.');
+    });
+
+    // Interactive trip expense calculator
+    const expenseInputs = $$('.expense-input');
+    const money = amount => '₹' + Math.round(amount).toLocaleString('en-IN');
+    const calculateBudget = () => {
+      const people = Math.max(1, Number($('#budgetPeople').value) || 1);
+      const days = Math.max(1, Number($('#budgetDays').value) || 1);
+      const rows = expenseInputs.map(input => ({
+        name: input.dataset.expense,
+        amount: Math.max(0, Number(input.value) || 0)
+      }));
+      const total = rows.reduce((sum, item) => sum + item.amount, 0);
+      const buffer = total * 0.10;
+      const fullTotal = total + buffer;
+      $('#budgetTotal').textContent = money(total);
+      $('#budgetExpenseTotal').textContent = money(total);
+      $('#budgetBuffer').textContent = money(buffer);
+      $('#budgetWithBuffer').textContent = money(fullTotal);
+      $('#budgetPerPerson').textContent = money(fullTotal / people);
+      const destination = $('#budgetDestination').value.trim();
+      $('#budgetTripLabel').textContent = `${destination ? destination + ' · ' : ''}For ${people} traveller${people===1?'':'s'} · ${days} day${days===1?'':'s'}`;
+      const max = Math.max(...rows.map(item => item.amount), 1);
+      $('#budgetBars').innerHTML = rows.map(item => `
+        <div class="bar-row">
+          <span>${item.name}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${(item.amount/max)*100}%"></div></div>
+          <span class="bar-value">${money(item.amount)}</span>
+        </div>`).join('');
+    };
+    expenseInputs.forEach(input => input.addEventListener('input', calculateBudget));
+    ['budgetPeople','budgetDays','budgetDestination'].forEach(id => $('#'+id).addEventListener('input', calculateBudget));
+    $('#calculateBudget').addEventListener('click', () => { calculateBudget(); toast('Your trip budget has been updated!'); });
+    $('#resetBudget').addEventListener('click', () => {
+      const sample = [18000,15000,8000,4000,5000,3000,2500,3000];
+      expenseInputs.forEach((input,index) => input.value = sample[index]);
+      $('#budgetPeople').value = 2; $('#budgetDays').value = 5; $('#budgetDestination').value = '';
+      calculateBudget(); toast('Sample budget restored.');
+    });
+    $('#printBudget').addEventListener('click', () => window.print());
+    calculateBudget();
+
+    $('#subscribeForm').addEventListener('submit',e=>{e.preventDefault();const email=$('#email').value.trim();if(!email)return;toast('You’re on the list — happy travels!');e.target.reset();});
+
+    const escapeHTML = value => String(value).replace(/[&<>"']/g, char => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[char]));
+    $('#packageBookingForm').addEventListener('submit',e=>{
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const details = {
+        package: activePackage,
+        name: String(data.get('name')||'').trim(),
+        email: String(data.get('email')||'').trim(),
+        phone: String(data.get('phone')||'').trim(),
+        travellers: String(data.get('travellers')||''),
+        date: String(data.get('date')||''),
+        room: String(data.get('room')||''),
+        notes: String(data.get('notes')||'').trim(),
+        price: $('#bookingPackagePrice').textContent,
+        reference: 'WDR-' + Date.now().toString().slice(-8),
+        submittedAt: new Date().toISOString()
+      };
+      const saved = JSON.parse(localStorage.getItem('wanderlyEnquiries') || '[]');
+      saved.push(details);
+      localStorage.setItem('wanderlyEnquiries', JSON.stringify(saved));
+      $('#bookingSummary').innerHTML =
+        `<strong>Reference:</strong> ${escapeHTML(details.reference)}<br>`+
+        `<strong>Package:</strong> ${escapeHTML(details.package)}<br>`+
+        `<strong>Name:</strong> ${escapeHTML(details.name)}<br>`+
+        `<strong>Email:</strong> ${escapeHTML(details.email)}<br>`+
+        `<strong>Phone:</strong> ${escapeHTML(details.phone)}<br>`+
+        `<strong>Travellers:</strong> ${escapeHTML(details.travellers)}<br>`+
+        `<strong>Preferred date:</strong> ${escapeHTML(details.date)}<br>`+
+        `<strong>Room:</strong> ${escapeHTML(details.room)}<br>`+
+        `<strong>Indicative price:</strong> ${escapeHTML(details.price)} per person`;
+      $('#bookingFormView').hidden = true;
+      $('#bookingSuccessView').hidden = false;
+      $('#bookingSuccessView').scrollIntoView({block:'start'});
+    });
+    $('#bookingDone').addEventListener('click',closeModal);
+
+    $('#modalClose').addEventListener('click',closeModal);
+    $('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+
+  </script>
+</body>
+</html>
